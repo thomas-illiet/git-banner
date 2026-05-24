@@ -1,0 +1,90 @@
+<svg width="1280" height="360" viewBox="0 0 1280 360" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Git Banner SVG Studio</title>
+  <desc id="desc">A polished SVG banner for the Git Banner SVG Studio README.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07111F"/>
+      <stop offset="0.52" stop-color="#12263A"/>
+      <stop offset="1" stop-color="#031018"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="828" y1="58" x2="1178" y2="302" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0EA5E9" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#22C55E" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="90" y1="285" x2="1110" y2="24" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#38BDF8"/>
+      <stop offset="0.5" stop-color="#A3E635"/>
+      <stop offset="1" stop-color="#F97316"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.22 0 0 0 0 0.74 0 0 0 0 0.96 0 0 0 0.65 0"/>
+      <feBlend in="SourceGraphic" mode="screen"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="360" rx="32" fill="url(#bg)"/>
+  <path d="M0 288C166 212 283 334 424 174C565 14 681 292 828 116C980 -66 1046 270 1280 96" stroke="url(#accent)" stroke-width="4" stroke-linecap="round" opacity="0.78"/>
+  <path d="M90 312C240 248 368 286 512 208C692 110 812 134 1018 48" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" opacity="0.2"/>
+
+  <g opacity="0.2">
+    <path d="M80 48H1210M80 96H1210M80 144H1210M80 192H1210M80 240H1210M80 288H1210"/>
+    <path d="M128 30V328M224 30V328M320 30V328M416 30V328M512 30V328M608 30V328M704 30V328M800 30V328M896 30V328M992 30V328M1088 30V328M1184 30V328"/>
+    <path d="M80 48H1210M80 96H1210M80 144H1210M80 192H1210M80 240H1210M80 288H1210M128 30V328M224 30V328M320 30V328M416 30V328M512 30V328M608 30V328M704 30V328M800 30V328M896 30V328M992 30V328M1088 30V328M1184 30V328" stroke="#94A3B8" stroke-width="1"/>
+  </g>
+
+  <g filter="url(#softGlow)">
+    <rect x="84" y="82" width="114" height="114" rx="28" fill="#F8FAFC"/>
+    <path d="M141 110L172 141L141 172L110 141L141 110Z" fill="#111827"/>
+    <circle cx="124" cy="141" r="10" fill="#38BDF8"/>
+    <circle cx="141" cy="158" r="10" fill="#22C55E"/>
+    <circle cx="158" cy="141" r="10" fill="#F97316"/>
+    <path d="M124 141H158M141 124V158" stroke="#111827" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <text x="232" y="124" fill="#7DD3FC" font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="900" letter-spacing="0">SVG README BANNERS</text>
+  <text x="232" y="178" fill="#F8FAFC" font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="58" font-weight="950" letter-spacing="0">Git Banner SVG Studio</text>
+  <text x="236" y="222" fill="#CBD5E1" font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="22" font-weight="650" letter-spacing="0">Design, preview, and export crisp project banners as pure SVG.</text>
+
+  <g font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" font-weight="800">
+    <g transform="translate(236 256)">
+      <rect width="120" height="42" rx="21" fill="#081624" stroke="#2563EB" stroke-opacity="0.55"/>
+      <circle cx="25" cy="21" r="7" fill="#38BDF8"/>
+      <text x="46" y="27" fill="#E5E7EB">Vue 3</text>
+    </g>
+    <g transform="translate(372 256)">
+      <rect width="136" height="42" rx="21" fill="#081624" stroke="#22C55E" stroke-opacity="0.55"/>
+      <circle cx="25" cy="21" r="7" fill="#22C55E"/>
+      <text x="46" y="27" fill="#E5E7EB">FastAPI</text>
+    </g>
+    <g transform="translate(524 256)">
+      <rect width="122" height="42" rx="21" fill="#081624" stroke="#F97316" stroke-opacity="0.55"/>
+      <circle cx="25" cy="21" r="7" fill="#F97316"/>
+      <text x="46" y="27" fill="#E5E7EB">Docker</text>
+    </g>
+  </g>
+
+  <g transform="translate(822 58)">
+    <rect width="360" height="244" rx="24" fill="url(#panel)" stroke="#38BDF8" stroke-opacity="0.28"/>
+    <rect x="24" y="24" width="312" height="46" rx="14" fill="#020617" fill-opacity="0.78" stroke="#94A3B8" stroke-opacity="0.18"/>
+    <circle cx="50" cy="47" r="7" fill="#22C55E"/>
+    <circle cx="74" cy="47" r="7" fill="#F97316"/>
+    <circle cx="98" cy="47" r="7" fill="#38BDF8"/>
+    <text x="128" y="53" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, monospace" font-size="14" font-weight="800">render --format svg</text>
+
+    <g font-family="Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+      <rect x="24" y="92" width="146" height="110" rx="18" fill="#020617" fill-opacity="0.56" stroke="#94A3B8" stroke-opacity="0.16"/>
+      <text x="46" y="126" fill="#94A3B8" font-size="12" font-weight="900">PRESETS</text>
+      <text x="46" y="160" fill="#F8FAFC" font-size="34" font-weight="950">54</text>
+      <text x="46" y="184" fill="#CBD5E1" font-size="13" font-weight="800">ready layouts</text>
+
+      <rect x="190" y="92" width="146" height="110" rx="18" fill="#020617" fill-opacity="0.56" stroke="#94A3B8" stroke-opacity="0.16"/>
+      <text x="212" y="126" fill="#94A3B8" font-size="12" font-weight="900">EXPORT</text>
+      <text x="212" y="160" fill="#F8FAFC" font-size="34" font-weight="950">1 SVG</text>
+      <text x="212" y="184" fill="#CBD5E1" font-size="13" font-weight="800">current banner</text>
+    </g>
+
+    <path d="M34 224H326" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+    <path d="M34 224H212" stroke="#A3E635" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+  </g>
+</svg>

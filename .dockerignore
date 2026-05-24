@@ -1,0 +1,13 @@
+.git
+.venv
+node_modules
+dist
+coverage
+.pytest_cache
+.ruff_cache
+.ty
+__pycache__
+*.pyc
+.DS_Store
+Dockerfile
+docker-compose.yml
