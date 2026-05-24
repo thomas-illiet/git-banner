@@ -61,6 +61,7 @@ Key modules:
 - `models.py` defines Pydantic models and validation limits.
 - `presets.py` builds the preset library.
 - `renderer.py` converts `BannerConfig` into SVG.
+- `widgets/` contains one renderer module per right-side widget, registered through `widgets/registry.py`.
 - `sanitizer.py` validates uploaded SVG content before analysis or logo use.
 
 The backend rejects unknown fields through the shared `StudioModel` config. This keeps imported JSON and API payloads strict, which is useful because configs are later rendered into SVG.
@@ -81,4 +82,4 @@ If the backend is unavailable, `usePreviewRender.ts` uses `fallbackRenderSvg()` 
 - The frontend should stay responsible for interaction, state, controls, and downloads.
 - The backend should stay responsible for validation, preset source data, sanitization, and production SVG rendering.
 - Shared config changes must be updated in both `backend/banner_studio/models.py` and `frontend/src/types/banner.ts`.
-- New widget kinds must be added to the backend `WidgetKind`, frontend `WIDGET_OPTIONS`, and renderer widget dispatch.
+- New widget kinds must be added to the backend `WidgetKind`, a dedicated `widgets/<kind>.py` renderer, `widgets/registry.py`, and frontend `WIDGET_OPTIONS`.

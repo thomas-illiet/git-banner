@@ -16,6 +16,7 @@ from banner_studio.renderer import (
     render_banner_svg,
 )
 from banner_studio.widget_renderer import render_widget
+from banner_studio.widgets.registry import WIDGET_RENDERERS
 from fastapi.testclient import TestClient
 
 client = TestClient(app)
@@ -86,6 +87,13 @@ def test_all_widget_kinds_render_valid_svg() -> None:
         config.right_widget.kind = widget_kind
         config.right_widget.lines = ["lint", "test", "ship"]
         ElementTree.fromstring(render_banner_svg(config))
+
+
+def test_all_rendered_widget_kinds_are_registered() -> None:
+    widget_kinds = set(get_args(WidgetKind)) - {"none"}
+
+    assert set(WIDGET_RENDERERS) == widget_kinds
+    assert all(callable(renderer) for renderer in WIDGET_RENDERERS.values())
 
 
 def test_widget_bodies_keep_clear_bottom_padding() -> None:
