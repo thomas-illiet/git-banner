@@ -4,6 +4,7 @@ import { useDisplay } from 'vuetify'
 
 import { listPresets } from '@/api/bannerApi'
 import { useExport } from '@/composables/useExport'
+import { useKonamiCode } from '@/composables/useKonamiCode'
 import { usePaletteSuggestions, type PaletteSuggestion } from '@/composables/usePaletteSuggestions'
 import { usePresetPreviews } from '@/composables/usePresetPreviews'
 import { usePreviewRender } from '@/composables/usePreviewRender'
@@ -13,8 +14,24 @@ import { createRandomBannerVariant } from '@/utils/bannerVariant'
 import BannerPreview from './BannerPreview.vue'
 import EditorPanel from './EditorPanel.vue'
 import PresetGallery from './PresetGallery.vue'
+import SecretPongBreakout from './SecretPongBreakout.vue'
 import WorkbenchAppBar from './WorkbenchAppBar.vue'
 import WorkbenchMobileTopbar from './WorkbenchMobileTopbar.vue'
+
+const secretGameBlockLabels = [
+  'Text',
+  'Layout',
+  'Colors',
+  'Logo',
+  'Patterns',
+  'Widget',
+  'Export',
+  'Preset',
+  'Canvas',
+  'Render',
+  'Variant',
+  'SVG',
+]
 
 const presets = ref<Preset[]>([])
 const currentConfig = ref<BannerConfig>(createDefaultBannerConfig())
@@ -23,6 +40,7 @@ const isLoading = shallowRef(true)
 const status = shallowRef('')
 const isPresetDrawerOpen = shallowRef(true)
 const isEditorDrawerOpen = shallowRef(true)
+const isSecretGameOpen = shallowRef(false)
 
 const { svg, error, isRendering, render } = usePreviewRender()
 const { previewSvgs, preloadPresetSvgs } = usePresetPreviews({ concurrency: 6 })
@@ -38,7 +56,8 @@ const activePresetLabel = computed(() => selectedPreset.value?.name ?? 'Custom b
 const presetStatus = computed(() => selectedPreset.value?.tags.join(' / ') || 'Custom')
 const widgetLabel = computed(() => currentConfig.value.rightWidget.kind)
 const isDrawerTemporary = computed(() => mdAndDown.value)
-const editorDrawerWidth = computed(() => (isDrawerTemporary.value ? 'min(500px, 100vw)' : 500))
+const editorDrawerWidth = 500
+const isKonamiEnabled = computed(() => !isSecretGameOpen.value)
 const quickStats = computed(() => [
   { label: 'Preset', value: activePresetLabel.value },
   { label: 'Canvas', value: `${currentConfig.value.canvas.width} x ${currentConfig.value.canvas.height}` },
@@ -51,6 +70,11 @@ const isStatusOpen = computed({
       status.value = ''
     }
   },
+})
+
+useKonamiCode({
+  enabled: isKonamiEnabled,
+  onUnlock: unlockSecretGame,
 })
 
 watch(
@@ -155,6 +179,22 @@ function toggleEditorDrawer(): void {
   isEditorDrawerOpen.value = !isEditorDrawerOpen.value
 }
 
+/** Reveal the hidden Pong Breakout overlay without touching the banner config. */
+function unlockSecretGame(): void {
+  isSecretGameOpen.value = true
+  status.value = 'Pong mode unlocked'
+}
+
+/** Close the hidden game and leave the editor state as-is. */
+function closeSecretGame(): void {
+  isSecretGameOpen.value = false
+}
+
+/** Surface a tiny status when the secret game is cleared. */
+function handleSecretGameComplete(): void {
+  status.value = 'All studio blocks cleared'
+}
+
 /** Normalize unknown thrown values into status text the snackbar can display. */
 function readableError(errorValue: unknown, fallback: string): string {
   return errorValue instanceof Error && errorValue.message ? errorValue.message : fallback
@@ -203,7 +243,7 @@ function readableError(errorValue: unknown, fallback: string): string {
     <EditorPanel
       v-model="currentConfig"
       :palettes="paletteSuggestions"
-      :closable="isDrawerTemporary"
+      closable
       @apply-palette="handlePalette"
       @export-svg="handleExportSvg"
       @export-json="handleExportJson"
@@ -233,6 +273,13 @@ function readableError(errorValue: unknown, fallback: string): string {
       {{ status }}
     </VSnackbar>
   </VMain>
+
+  <SecretPongBreakout
+    :block-labels="secretGameBlockLabels"
+    :open="isSecretGameOpen"
+    @close="closeSecretGame"
+    @complete="handleSecretGameComplete"
+  />
 </template>
 
 <style scoped>

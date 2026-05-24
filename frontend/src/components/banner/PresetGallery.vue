@@ -212,8 +212,8 @@ function updateQuery(value: unknown): void {
 .preset-item {
   position: relative;
   display: grid;
-  grid-template-columns: 118px minmax(0, 1fr);
-  gap: 10px;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 8px;
   width: 100%;
   min-height: 78px;
   padding: 8px;
@@ -244,7 +244,7 @@ function updateQuery(value: unknown): void {
 
 .preview-box {
   display: block;
-  width: 118px;
+  width: 104px;
   aspect-ratio: 1280 / 360;
   overflow: hidden;
   background: #0b1120;
@@ -286,12 +286,15 @@ function updateQuery(value: unknown): void {
 .preset-tags {
   display: flex;
   min-width: 0;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 4px;
+  overflow: hidden;
 }
 
 .preset-tag {
-  max-width: 84px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 96px;
   font-weight: 800;
 }
 
@@ -316,8 +319,8 @@ function updateQuery(value: unknown): void {
 
 .preset-skeleton {
   display: grid;
-  grid-template-columns: 118px minmax(0, 1fr);
-  gap: 10px;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 8px;
   min-height: 78px;
   padding: 8px;
   background: rgba(15, 23, 42, 0.54);

@@ -23,7 +23,15 @@ const emit = defineEmits<{
 
     <VTooltip v-if="closable" text="Close">
       <template #activator="{ props: tooltipProps }">
-        <VBtn v-bind="tooltipProps" class="hero-close" icon size="small" variant="text" @click="emit('close')">
+        <VBtn
+          v-bind="tooltipProps"
+          aria-label="Close editor panel"
+          class="hero-close"
+          icon
+          size="small"
+          variant="text"
+          @click="emit('close')"
+        >
           <X :size="18" aria-hidden="true" />
         </VBtn>
       </template>
